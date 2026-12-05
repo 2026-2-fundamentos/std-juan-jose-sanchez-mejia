@@ -1,12 +1,22 @@
+import csv
+import gzip
+from pathlib import Path
+
+INPUT_FILE = Path(__file__).resolve().parents[1] / "data" / "data.csv.gz"
+
+def leer_registros():
+    with gzip.open(INPUT_FILE, "rt", encoding="utf-8") as f:
+        return [fila for fila in csv.reader(f, delimiter="\t") if fila]
+
 def pregunta_12():
-    """
-    Para cada letra de la primera columna (`letter`), sume todos los valores
-    numéricos de los pares `clave:valor` de la quinta columna (`metrics`).
-    Retorne un diccionario `{letra: suma}` con las letras en orden alfabético.
+    sumas = {}
+    for fila in leer_registros():
+        total = sum(int(par.split(":")[1]) for par in fila[4].split(","))
+        sumas[fila[0]] = sumas.get(fila[0], 0) + total
+    return dict(sorted(sumas.items()))
 
-    Ejemplo del formato de la respuesta:
+def main():
+    print(pregunta_12())
 
-        {"A": 177, "B": 187, "C": 114, ...}
-    """
-
-    raise NotImplementedError
+if __name__ == "__main__":
+    main()
