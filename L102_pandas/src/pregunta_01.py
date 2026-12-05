@@ -2,7 +2,17 @@ from pathlib import Path
 
 import pandas as pd
 
+DATA_DIR = Path(__file__).resolve().parents[1] / "data"
+
+
 def pregunta_01():
-    data_path = Path(__file__).resolve().parents[1] / "data" / "tbl0.tsv"
-    df = pd.read_csv(data_path, sep="\t")
-    return int(len(df))
+    """
+    Cantidad de registros de `data/tbl0.tsv`.
+    """
+
+    df = pd.read_csv(DATA_DIR / "tbl0.tsv", sep="\t")
+    return len(df)
+
+
+if __name__ == "__main__":
+    print(pregunta_01())

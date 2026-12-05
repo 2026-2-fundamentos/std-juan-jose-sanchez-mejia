@@ -26,10 +26,13 @@ REQUIRED_COLUMNS = [
 
 EMAIL_PATTERN = re.compile(r"[^@\s]+@[^@\s.]+\.[^@\s]+")
 
+
 def normalizar_columna(nombre):
     return nombre.replace("\ufeff", "").strip().lower().replace(" ", "_")
 
+
 def leer_datos():
+    """Lee el archivo sin modificar valores: todo como texto, sin NaN."""
     with gzip.open(INPUT_FILE, "rt", encoding="utf-8-sig", newline="") as f:
         muestra = f.read(4096)
         f.seek(0)
@@ -43,11 +46,17 @@ def leer_datos():
     df.columns = [normalizar_columna(c) for c in df.columns]
     return df
 
+
 def es_faltante(serie):
     limpia = serie.str.strip()
     return (limpia == "") | (limpia == "N/A")
 
+
 def main():
+    """
+    Genera `submission/data_quality_report.json` con el diagnóstico de calidad
+    de `data/ventas.csv.gz` (sin limpiar los datos) y retorna el reporte.
+    """
     df = leer_datos()
     columnas = list(df.columns)
 
@@ -91,6 +100,7 @@ def main():
         json.dumps(reporte, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     return reporte
+
 
 if __name__ == "__main__":
     main()

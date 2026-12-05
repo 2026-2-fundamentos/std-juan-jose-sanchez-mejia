@@ -1,12 +1,24 @@
+
+"""
+    Para cada letra de la primera columna (`letter`), sume todos los valores
+    numéricos de los pares `clave:valor` de la quinta columna (`metrics`).
+    Retorne un diccionario `{letra: suma}` con las letras en orden alfabético.
+
+    Ejemplo del formato de la respuesta:
+
+        {"A": 177, "B": 187, "C": 114, ...}
+    """
 import csv
 import gzip
 from pathlib import Path
 
 INPUT_FILE = Path(__file__).resolve().parents[1] / "data" / "data.csv.gz"
 
+
 def leer_registros():
     with gzip.open(INPUT_FILE, "rt", encoding="utf-8") as f:
         return [fila for fila in csv.reader(f, delimiter="\t") if fila]
+
 
 def pregunta_12():
     sumas = {}
@@ -17,6 +29,7 @@ def pregunta_12():
 
 def main():
     print(pregunta_12())
+
 
 if __name__ == "__main__":
     main()
